@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfbf8">
+  <title>Muscle 101 · 基础肌动学学习大纲</title>
+  <meta name="description" content="跟着《基础肌动学》第 4 版，从举杯、坐站和步行学会分析动作。16 周学习大纲，含逐课页码、合书自测与动作分析卡。">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#outline" aria-label="Muscle 101 学习大纲"><img src="mark.svg" width="38" height="36" alt="">Muscle 101</a>
+      <nav aria-label="主导航">
+        <a href="#outline" id="nav-outline">学习大纲</a>
+        <a href="#cards" id="nav-cards">动作分析卡</a>
+        <a href="#guide" id="nav-guide">学习指南</a>
+      </nav>
+      <a class="download" href="muscle-101.pdf" download="基础肌动学-16周学习手册.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载手册
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div role="status" id="warning" hidden>当前浏览器无法存储进度，离开前请导出笔记。</div>
+    <section id="outline">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="disc"></div>
+          <img width="1729" height="910" src="arm.webp" alt="" fetchpriority="high">
+          <svg viewBox="0 0 526 277" fill="none">
+            <g stroke="#36412d" stroke-width="1.1">
+              <path d="M70 224a118 118 0 0 0 33 87M256 12a247 247 0 0 1 111 79" stroke-dasharray="3 4"/>
+              <path d="M302 174l67-116h48"/>
+              <path d="M65 246h25m-12-12v25M466 33h13m-6.5-6.5v13"/>
+              <circle cx="302" cy="174" r="7.5" fill="#c2f663"/>
+              <circle cx="302" cy="174" r="2.5" fill="#192416"/>
+            </g>
+            <text x="375" y="50" fill="#24301e" font-size="11" font-family="monospace" letter-spacing="1.1">FIG. 01</text>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">KINESIOLOGY</div>
+          <h1>基础肌动学</h1>
+          <div class="facts">
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 11h18"/></svg>16 周</span>
+            <span><svg viewBox="0 0 24 24"><path d="M3 5q4-2 9 .5 5-2.5 9-.5v15q-4-2-9 .5-5-2.5-9-.5zM12 5.5v15"/></svg>每周 4 节</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2"/></svg>每节 30–40 分钟</span>
+          </div>
+          <div class="resume"><a id="resume" class="primary" href="#lesson-1"><span>开始学习</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><span id="next-info"></span></div>
+        </div>
+      </div>
+      <div class="dashboard" id="syllabus">
+        <aside>
+          <div class="progressbox">
+            <div class="between"><h2>学习进度</h2><strong id="percent">0%</strong></div>
+            <progress max="64" value="0" aria-label="完成课程数"></progress>
+            <p id="overall" aria-live="polite"></p>
+          </div>
+          <nav id="stages" aria-label="按阶段查看"></nav>
+          <div class="hint"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H4zM8 21h8m-4-4v4"/></svg>进度与笔记仅保存在本浏览器</div>
+        </aside>
+        <section class="outline-list" aria-label="阶段周计划">
+          <div class="between heading"><h2 id="stage-title"></h2><div class="tools"><button id="browse"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"/></svg>16 周目录</button><button id="toggle-all"></button></div></div>
+          <div id="weeks"></div>
+          <div id="pager"></div>
+        </section>
+      </div>
+    </section>
+    <section id="cards" class="subpage" hidden>
+      <div class="eyebrow">MOVEMENT ANALYSIS</div>
+      <h1>动作分析卡</h1>
+      <p class="intro">每周留一张卡。先写看得见的动作，再用肌肉和受力解释它。</p>
+      <div class="between toolbar">
+        <select id="week-select" aria-label="分析卡周次"></select>
+        <button id="export" class="secondary">导出全部笔记</button>
+      </div>
+      <div id="form"></div>
+      <div class="between"><span id="save-state" role="status"></span><a id="backlink" class="textlink" href="#week-1">回到本周大纲 →</a></div>
+    </section>
+    <section id="guide" class="subpage" hidden>
+      <div class="eyebrow">STUDY GUIDE</div>
+      <h1>学习指南</h1>
+      <p class="intro">配合曼斯菲尔德、诺伊曼的《基础肌动学》第 4 版（2024 年中文版）使用。每节按图号选读，完成任务后勾选，下次从第一节未完成的课继续。</p>
+      <div class="panel reading"><h2>一节课的 35 分钟</h2>
+        <ol class="pace"><li><b>5 分钟</b>合书回忆</li><li><b>15 分钟</b>看图和段落</li><li><b>10 分钟</b>画图或观察</li><li><b>5 分钟</b>复述和提问</li></ol>
+        <p>每课的“书”指教材印刷页码。“PDF”指带目录的 430 页扫描版，正文页序比书内页码大 16。下载的手册是 13 页的配套学习计划，未包含教材原文。书中习题的答案在书内第 399～400 页，术语表从第 401 页开始。</p>
+      </div>
+      <div class="panel reading">
+        <h2>第一节课怎么学</h2>
+        <p>翻到书内第 3～5 页（PDF 第 19～21 页）。看图 1.5，指出上臂和前臂的近端与远端。对照图 1.6、图 1.7 和表 1.1，把运动平面与旋转轴配对。</p>
+        <p>从侧面画两条线，交点代表肘。在纸上画一条屈肘的弧线，用穿过纸面的点代表旋转轴。合书回答，哪一段相对哪一段在动？在哪个平面？绕哪条轴？</p>
+        <details class="reveal"><summary>查看第一课示范答案</summary><p>上臂固定，前臂相对上臂弯起，叫肘屈曲。这个简化动作主要发生在矢状面，绕从内侧通向外侧的轴转动。</p></details>
+      </div>
+      <div class="panel reading"><h2>举杯时，屈肌怎样工作？</h2>
+        <p>上臂贴近身体，掌心向上托着杯子。对照书内第 36 页的图 3.2，比较前臂经过水平位置的三个瞬间。</p>
+        <div class="demo">
+          <figure><img src="cup-1.svg" alt="屈肘向上举杯"><figcaption><b>举起 · 向心</b>肘屈肌产生拉力，整体缩短，带动前臂向上。</figcaption></figure>
+          <figure><img src="cup-2.svg" alt="前臂保持水平"><figcaption><b>停住 · 等长</b>肘角度不变，肘屈肌仍在用力，长度大致不变。</figcaption></figure>
+          <figure><img src="cup-3.svg" alt="前臂缓慢下落"><figcaption><b>慢放 · 离心</b>肘逐渐伸展。肘屈肌一边出力一边被拉长，控制下降速度。</figcaption></figure>
+        </div>
+        <p>绿色表示肘屈肌群，橙色箭头表示杯子的重力。虚线标出杯子重力相对肘轴的力臂。示意图省略了前臂自重和其他肌肉。</p>
+      </div>
+      <div class="panel reading"><h2>四周一次，试着合书讲解</h2>
+        <p>第 4 周讲举杯，第 8 周讲抓握，第 12 周讲坐下和起立，第 16 周挑战一个新的日常动作。用动作分析卡检查自己能否说清关节运动、肌肉作用、外力方向，以及凭观察还无法确定的事。</p>
+        <p>所有观察都可用书中图片或录像完成。亲自尝试时只做舒适、无痛的轻动作，出现不适就停。临床案例仅供自主学习，不能用于自行诊断和制定治疗方案。</p>
+        <p>进度、合书题笔记和分析卡仅在本浏览器保存。切换设备或清理浏览器前，可到动作分析卡导出文字记录。</p>
+      </div>
+      <a href="#outline" class="primary">返回学习大纲 →</a>
+    </section>
+    <noscript>启用 JavaScript 即可查看每周计划。也可直接下载上方的学习手册。</noscript>
+  </main>
+  <dialog id="directory" aria-labelledby="directory-title">
+    <div class="between"><h2 id="directory-title">16 周学习目录</h2><button aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div id="contents"></div>
+  </dialog>
+  <footer class="wrap between"><span>Muscle 101</span><span>配合《基础肌动学》第 4 版使用</span></footer>
+</body>
+</html>
